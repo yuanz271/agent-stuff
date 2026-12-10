@@ -8,7 +8,6 @@ Run `scripts/check-import-upstreams.py` to refresh it after checking upstreams.
 - `discuss` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `commands/discuss.md`]
 - `control` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `extensions/control.ts`]
 - `prompt-editor` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `extensions/prompt-editor.ts`]
-- `pi-review` → `https://github.com/earendil-works/pi-review` @ `f1de050504936046c0f85b21fec0e0a93ef394eb` (`origin/main`)
 - `liteparse` → `https://github.com/run-llama/llamaparse-agent-skills` @ `2dcef7c62417bd2ec4671fce4621bb1e8cce48d0` (`origin/main`)
 - `commit` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `skills/commit`]
 - `github` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `skills/github`]
@@ -31,7 +30,7 @@ These are explicit exclusions, not missing imports. Each item is pinned to the u
 - `extensions/continue.ts` — excluded; the idle-only manual continuation shortcut is not useful locally.
 - `extensions/no-sleep.ts` — excluded; local `no-bash-sleep.ts` enforces the relevant sleep policy with different behavior.
 - `extensions/notify.ts` — excluded; not used locally.
-- `extensions/review.ts` — excluded; local `pi-extensions/pi-review` is imported from `earendil-works/pi-review`.
+- `extensions/review.ts` — excluded; not used locally.
 - `extensions/files.ts` — excluded; removed because it is not used locally.
 - `extensions/goal.ts` — excluded; removed because it is not used locally.
 - `extensions/session-breakdown.ts` — excluded; removed because it is not used locally.
@@ -69,5 +68,4 @@ Every upstream extension and skill must be listed either in the imported pins ab
 ## Latest Review
 
 - `mitsuhiko/agent-stuff` @ `0865c84`: checked imported paths and exclusions; the only post-`122e299` source change is to excluded `extensions/session-breakdown.ts`.
-- `earendil-works/pi-review` @ `f1de050`: synced the clean-code review guidelines into `pi-extensions/pi-review/review.ts`.
 - `run-llama/llamaparse-agent-skills` @ `2dcef7c`: reviewed; LiteParse's name/version-only update was intentionally skipped to retain the local `effective-liteparse` name.

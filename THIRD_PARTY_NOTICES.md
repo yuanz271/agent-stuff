@@ -22,18 +22,6 @@ This repository includes code copied/adapted from the project below.
 
 Apache License 2.0 — same terms as stated in upstream `LICENSE`.
 
-## pi-review
-
-- **Source**: https://github.com/earendil-works/pi-review
-- **Included paths in this repo**:
-  - `pi-extensions/pi-review/package.json`
-  - `pi-extensions/pi-review/review.ts`
-- **Current pin record**: see `UPSTREAMS.md`
-- **Upstream license**: MIT License
-- **Upstream copyright**: Copyright (c) 2026 Earendil Inc.
-
-MIT License — same terms as stated in upstream `LICENSE`.
-
 ## liteparse skill
 
 - **Source**: https://github.com/run-llama/llamaparse-agent-skills

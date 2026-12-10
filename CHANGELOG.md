@@ -4,6 +4,7 @@ All notable changes to agent-stuff are documented here.
 
 ## Unreleased
 
+* Removed the unused `pi-review` extension.
 * Removed the unused `goal.ts` extension.
 * Removed the bundled `side-chat` extension; install `npm:pi-side-chat` separately to use it.
 * Retired `forget` to `optional-extensions/`; it is no longer loaded by the package.
@@ -11,7 +12,6 @@ All notable changes to agent-stuff are documented here.
 * Removed the unused `files.ts` extension.
 * Recorded explicit exclusions for every currently absent Mitsuhiko extension and skill, and preserved the exclusion ledger when refreshing upstream pins.
 * Added the `/discuss` planning-interviewer prompt command.
-* Updated `pi-review` with upstream clean-code and fail-fast review guidelines.
 * Added `no-bash-sleep.ts` extension to intercept `sleep` in bash tool calls: short sleeps (≤5 min) are allowed for backoff/debounce; long or variable-duration sleeps are blocked with a message directing to `/schedule-prompt`.
 * Added a new `/forget` extension workflow that runs a compaction-shaped cleanup pass through Pi's normal compaction UI/persistence path without direct session-file surgery.
 * Renamed the `lead-worker` extension vocabulary and commands to planner/builder: `/lead` → `/plan`, `/worker` → `/builder`, with planner/builder settings keys and runtime artifacts updated to match.
