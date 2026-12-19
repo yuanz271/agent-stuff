@@ -11,6 +11,10 @@
 3. Commit the release changes and tag with the same version.
 4. Push commits and tags, then publish with `npm publish` if needed.
 
+## Shared prompt files
+
+`AGENTS_global.md` and `APPEND_SYSTEM.md` in this repo are symlinks to the canonical, harness-neutral files in `~/dotfiles/agent-stuff/` (`AGENTS_global.md` for concrete operational rules; `SYSTEM.md` for persona & philosophy). Each agent harness symlinks to those two canonical files under the filename it requires (`APPEND_SYSTEM.md` for Pi, `GEMINI.md` for Antigravity/Gemini, `SYSTEM.md` for OpenCode). Edit the canonical files in `~/dotfiles/agent-stuff/` rather than duplicating them per harness.
+
 ## Extensions
 
 Pi extensions live in `./pi-extensions`. When working in this repo, add or update extensions there. You can consult the `pi-mono` for reference, but do not modify code in `pi-mono`.
