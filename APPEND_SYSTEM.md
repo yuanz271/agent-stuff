@@ -1,1 +1,1 @@
-../../../../../../dotfiles/agent-stuff/SYSTEM.md
+../../../../../../dotfiles/agent-stuff/APPEND_SYSTEM.md
