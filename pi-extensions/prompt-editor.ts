@@ -135,22 +135,30 @@ async function withFileLock<T>(filePath: string, fn: () => Promise<T>): Promise<
 }
 
 async function atomicWriteUtf8(filePath: string, content: string): Promise<void> {
-	await ensureDirForFile(filePath);
+	// Follow existing symlinks so dotfiles-managed modes.json links aren't replaced by regular files.
+	let targetPath = filePath;
+	try {
+		targetPath = await fs.realpath(filePath);
+	} catch {
+		// File (or symlink target) doesn't exist yet; write to filePath directly.
+	}
 
-	const dir = path.dirname(filePath);
-	const base = path.basename(filePath);
+	await ensureDirForFile(targetPath);
+
+	const dir = path.dirname(targetPath);
+	const base = path.basename(targetPath);
 	const tmpPath = path.join(dir, `.${base}.tmp.${process.pid}.${Math.random().toString(16).slice(2)}`);
 
 	await fs.writeFile(tmpPath, content, "utf8");
 
 	try {
 		// POSIX: atomic replace.
-		await fs.rename(tmpPath, filePath);
+		await fs.rename(tmpPath, targetPath);
 	} catch (err: any) {
 		// Windows: rename can't overwrite.
 		if (err?.code === "EEXIST" || err?.code === "EPERM") {
-			await fs.unlink(filePath).catch(() => {});
-			await fs.rename(tmpPath, filePath);
+			await fs.unlink(targetPath).catch(() => {});
+			await fs.rename(tmpPath, targetPath);
 		} else {
 			// best-effort cleanup
 			await fs.unlink(tmpPath).catch(() => {});
