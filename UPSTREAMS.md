@@ -7,7 +7,6 @@ Run `scripts/check-import-upstreams.py` to refresh it after checking upstreams.
 
 - `discuss` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `commands/discuss.md`]
 - `control` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `extensions/control.ts`]
-- `prompt-editor` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `extensions/prompt-editor.ts`]
 - `liteparse` → `https://github.com/run-llama/llamaparse-agent-skills` @ `2dcef7c62417bd2ec4671fce4621bb1e8cce48d0` (`origin/main`)
 - `commit` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `skills/commit`]
 - `github` → `https://github.com/mitsuhiko/agent-stuff` @ `0865c849befd2021490679f96a8dee58c84ac857` (`origin/main`) [upstream `skills/github`]
@@ -30,6 +29,7 @@ These are explicit exclusions, not missing imports. Each item is pinned to the u
 - `extensions/continue.ts` — excluded; the idle-only manual continuation shortcut is not useful locally.
 - `extensions/no-sleep.ts` — excluded; local `no-bash-sleep.ts` enforces the relevant sleep policy with different behavior.
 - `extensions/notify.ts` — excluded; not used locally.
+- `extensions/prompt-editor.ts` — excluded; removed in favor of Pi's native model/thinking settings.
 - `extensions/review.ts` — excluded; not used locally.
 - `extensions/files.ts` — excluded; removed because it is not used locally.
 - `extensions/goal.ts` — excluded; removed because it is not used locally.

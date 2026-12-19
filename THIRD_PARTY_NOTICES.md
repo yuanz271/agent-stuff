@@ -8,7 +8,6 @@ This repository includes code copied/adapted from the project below.
 - **Included paths in this repo**:
   - `commands/discuss.md`
   - `pi-extensions/control.ts`
-  - `pi-extensions/prompt-editor.ts`
   - `skills/commit/*`
   - `skills/github/*`
   - `skills/librarian/*`
