@@ -188,7 +188,7 @@ export default function noSleepExtension(pi: ExtensionAPI) {
 					block: true,
 					reason:
 						`sleep with dynamic or unparseable duration (${duration || "no argument"}) is not allowed — ` +
-						`it may block the agent indefinitely. Use /schedule-prompt for delayed work instead.`,
+						`it may block the agent indefinitely. Use schedule_task (prefer action="shell" with wakeOn/stopOn for job monitoring) instead.`,
 				};
 			}
 
@@ -200,7 +200,7 @@ export default function noSleepExtension(pi: ExtensionAPI) {
 					reason:
 						`sleep ${duration} (${minutes} min) exceeds the ${MAX_SLEEP_SECONDS / 60}-minute limit. ` +
 						`Short sleeps (≤${MAX_SLEEP_SECONDS}s) are allowed for retry backoff or debounce. ` +
-						`For longer delays, use /schedule-prompt instead.`,
+						`For longer waits or job monitoring, use schedule_task (prefer action="shell" with wakeOn/stopOn) instead.`,
 				};
 			}
 		}

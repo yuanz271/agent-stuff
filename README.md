@@ -32,7 +32,7 @@ All skill files are in the [`skills`](skills) folder:
 Custom extensions for the PI Coding Agent can be found in the [`pi-extensions`](pi-extensions) folder:
 
 * [`control.ts`](pi-extensions/control.ts) - Session control helpers (list controllable sessions etc.).
-* [`no-bash-sleep.ts`](pi-extensions/no-bash-sleep.ts) - Intercepts bash tool calls and blocks `sleep` invocations longer than 5 minutes (300s). Short sleeps for retry backoff or debounce are allowed. Long or variable-duration sleeps are blocked with a message directing to `/schedule-prompt`.
+* [`no-bash-sleep.ts`](pi-extensions/no-bash-sleep.ts) - Intercepts bash tool calls and blocks `sleep` invocations longer than 5 minutes (300s). Short sleeps for retry backoff or debounce are allowed. Long or variable-duration sleeps are blocked with a message directing to `schedule_task` (`action="shell"` with `wakeOn`/`stopOn` for job monitoring).
 * [`prompt-editor.ts`](pi-extensions/prompt-editor.ts) - In-editor prompt mode selector (default/fast/precise) with per-mode model & thinking persistence, global/project config, prompt history, and shortcuts (Ctrl+Shift+M, Ctrl+Space).
 * [`init.ts`](pi-extensions/init.ts) - Pi-specific `/init` bootstrap command that embeds its contributor-guide prompt and asks pi to generate the current repo's `AGENTS.md`.
 * [`websearch`](pi-extensions/websearch) - Vertex AI Gemini grounded web search tool (`websearch`) that returns a concise summary and source URLs from grounding metadata. Defaults to `gemini-2.5-flash`; `gemini-3-flash-preview` is a currently validated experimental override on the global endpoint.
